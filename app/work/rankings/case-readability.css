@@ -122,7 +122,6 @@
 .ranking-opening .story-hero h1{font-size:clamp(32px,3.7vw,68px)}
 .ranking-opening .story-hero p{border:0;padding:0;max-width:36ch}
 .ranking-opening .story-cover{width:100%;background:transparent;border-radius:0}
-.ranking-cover-image{display:block;width:100%;height:auto;border-radius:16px}
 .ranking-opening .story-cover-bar{background:transparent;color:var(--fg);padding:0 0 10px}
 .ranking-opening .story-cover-scroll{height:clamp(300px,30vw,510px);border-radius:16px}
 #filters .story-copy{display:grid;grid-template-columns:1fr 1fr;gap:24px;max-width:none;align-items:start}
