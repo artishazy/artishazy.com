@@ -32,8 +32,8 @@ export const localizedTitles:Record<string,[string,string]>={
     "DREAMY / SLEEP APP — art_is_hazy"
   ],
   "/work/colorist": [
-    "COLORIST / ACCESSIBILITY — art_is_hazy",
-    "COLORIST / ACCESSIBILITY — art_is_hazy"
+    "Colorist — art_is_hazy",
+    "Colorist — art_is_hazy"
   ],
   "/work/landings": [
     "LANDINGS / SELECTED — art_is_hazy",

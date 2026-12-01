@@ -2,6 +2,7 @@
 
 import {ArrowIcon,PortfolioLink,LocalizedShell,useProjectNavPress,works} from "../components";
 import {ExnodeDesignSystem} from "./rankings/design-system";
+import {ColoristCase} from "./colorist/colorist-case";
 import {BuilderCase} from "./rankings-builder/builder-case";
 
 type Copy={title:string;subtitle:string;challenge:string;solution:string;outcome:string};
@@ -11,10 +12,6 @@ export const caseDetails:Record<string,Detail>={
   dreamy:{
     ru:{title:"DREAMY / SLEEP APP",subtitle:"Мобильное приложение для контроля качества сна.",challenge:"Данные о сне должны быть понятны с первого взгляда, не перегружая пользователя медицинской сложностью.",solution:"Сценарии отслеживания, ясная иерархия показателей и мягкая визуальная система превращают наблюдения в ежедневную привычку.",outcome:"Пользователь видит динамику сна и понимает следующие действия без лишнего когнитивного давления."},
     en:{title:"DREAMY / SLEEP APP",subtitle:"A mobile application for tracking sleep quality.",challenge:"Sleep data needs to be clear at a glance without overwhelming the user with medical complexity.",solution:"Tracking flows, a clear metric hierarchy and a calm visual system turn observations into a daily habit.",outcome:"Users can see sleep patterns and understand next steps without unnecessary cognitive load."},
-  },
-  colorist:{
-    ru:{title:"COLORIST / ACCESSIBILITY",subtitle:"Инструмент работы с цветом для авторов и пользователей с нарушением цветовосприятия.",challenge:"Подбор палитры должен одновременно поддерживать творческий процесс и учитывать доступность.",solution:"Сравнение цветов, понятные состояния контраста и интерактивный прототип объединены в одном рабочем сценарии.",outcome:"Цветовые решения становятся быстрее, осознаннее и доступнее для более широкой аудитории."},
-    en:{title:"COLORIST / ACCESSIBILITY",subtitle:"A color tool for creators and colorblind users.",challenge:"Palette selection needs to support creative work while accounting for accessibility.",solution:"Color comparison, clear contrast states and an interactive prototype are combined into one working flow.",outcome:"Color decisions become faster, more intentional and accessible to a wider audience."},
   },
   landings:{
     ru:{title:"LANDINGS / SELECTED",subtitle:"Серия коммерческих сайтов для медицины, строительства, стоматологии и систем безопасности.",challenge:"Разные отрасли и аудитории требовали своей структуры, сохраняя понятную коммуникацию и адаптивность.",solution:"Исследование контекста, модульные сетки, прототипы и сборка в Tilda Zero Block позволили быстро адаптировать подход под каждый проект.",outcome:"Каждый сайт получил собственный характер и ясный путь от первого экрана к целевому действию."},
@@ -26,6 +23,7 @@ export function CasePage({slug}:{slug:string}){
   return <LocalizedShell>{ru=>{
     if(slug==="rankings")return <><ExnodeDesignSystem ru={ru}/><CaseProjectNav slug={slug} ru={ru}/></>;
     if(slug==="rankings-builder")return <><BuilderCase ru={ru}/><CaseProjectNav slug={slug} ru={ru}/></>;
+    if(slug==="colorist")return <><ColoristCase ru={ru}/><CaseProjectNav slug={slug} ru={ru}/></>;
     const detail=caseDetails[slug];
     const p=ru?detail.ru:detail.en;
     const process=ru?[
@@ -57,7 +55,7 @@ function CaseProjectNav({slug,ru}:{slug:string;ru:boolean}){
   const current=Math.max(0,works.findIndex(work=>work.slug===slug));
   const previous=works[(current-1+works.length)%works.length];
   const next=works[(current+1)%works.length];
-  const compact=slug==="rankings" || slug==="rankings-builder";
+  const compact=slug==="rankings" || slug==="rankings-builder" || slug==="colorist";
   const navLabels:Record<string,{title:[string,string];category:[string,string]}>={
     rankings:{title:["Дизайн-система","Design system"],category:["Финансовый мониторинг","Financial monitoring"]},
     "rankings-builder":{title:["Конструктор","Builder"],category:["Финансовый мониторинг","Financial monitoring"]},
@@ -66,7 +64,7 @@ function CaseProjectNav({slug,ru}:{slug:string;ru:boolean}){
   };
   if(compact){
     const title=(work:typeof works[number])=>navLabels[work.slug]?.title[ru?0:1] ?? (ru ? work.titleRu ?? work.title : work.title);
-    return <nav className="brandbook-project-switcher rankings-project-switcher" aria-label={ru?"Навигация между кейсами":"Case study navigation"}>
+    return <nav className={`brandbook-project-switcher ${slug==="colorist"?"colorist-project-switcher":"rankings-project-switcher"}`} aria-label={ru?"Навигация между кейсами":"Case study navigation"}>
       <div className="brandbook-project-switcher-secondary" data-steady-cursor>
         <a href={`/work/${previous.slug}`} onClick={press}><ArrowIcon direction="left"/><span>{ru?"ПРЕДЫДУЩИЙ":"PREVIOUS"}</span><strong>{title(previous)}</strong></a>
         <a href="/work" onClick={press}><span>{ru?"ВСЕ ПРОЕКТЫ":"ALL PROJECTS"}</span><ArrowIcon direction="up-right"/></a>

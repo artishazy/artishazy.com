@@ -372,7 +372,7 @@ export default function KnightParticles({ embedded = false, ru = true, initialLi
       camera.aspect = width / height;
       const wideHero = embedded && window.matchMedia("(min-width: 901px)").matches;
       const mobileHero = embedded && !wideHero;
-      fitDistance = Math.max(wideHero ? 2.24 : mobileHero ? 2.5 : 1.98, (mobileHero ? 2.2 : 1.75) / camera.aspect);
+      fitDistance = Math.max(wideHero ? 2.24 : mobileHero ? 2.2 : 1.98, (mobileHero ? 1.9 : 1.75) / camera.aspect);
       camera.position.z = fitDistance / zoom;
       figure.position.set(wideHero ? .085 : 0, wideHero ? .04 : 0, 0);
       camera.updateProjectionMatrix();

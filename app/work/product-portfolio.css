@@ -16,4 +16,10 @@
  .ux-profile .about-grid>div{padding:var(--profile-gap) 0;border:0;border-top:var(--profile-rule)}
  .ux-profile .about-grid>div:first-child{border-top:0}
  .ux-profile .about-grid ul{padding-top:12px}
+ .ux-profile .work-gallery-head .graphic-filters{flex-wrap:wrap;overflow:visible}
+}
+
+.catalog-figma-floating{position:fixed;right:max(24px,env(safe-area-inset-right));bottom:max(26px,env(safe-area-inset-bottom));z-index:7}
+@media(max-width:600px){
+ .catalog-figma-floating{right:16px;bottom:max(16px,env(safe-area-inset-bottom));min-width:108px}
 }

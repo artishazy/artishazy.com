@@ -1,3 +1,4 @@
+import Image from "next/image";
 import {useRef,useState} from "react";
 import {ArrowIcon,Cursor,PortfolioLink,SliderControls,useHorizontalTrack} from "../../components";
 
@@ -136,7 +137,7 @@ export function ExnodeDesignSystem({ru}:{ru:boolean}) {
 
       <div className="hero-actions"><a href="https://www.figma.com/design/TeiQJqa4EVQF5sKnjIWP1h/Portfolio-Ux-Ui?node-id=5674-41410" target="_blank" rel="noreferrer">{ru?"КЕЙС В FIGMA":"CASE IN FIGMA"}<ArrowIcon direction="up-right"/></a></div>
     </header>
-    <div className="story-cover"><div className="story-cover-scroll" role="region" tabIndex={0} data-smooth-preview aria-label={ru?"Рейтинг, прокрутка макета":"Ranking, scrollable design"}><img src="/work/rankings/ranking-full.png" width="1440" height="12930" alt={ru?"Полная страница рейтинга сервисов":"Full service ranking page"} fetchPriority="high"/></div></div></div>
+    <div className="story-cover"><Image className="ranking-cover-image" src="/work/rankings/laptop-cover.jpg" width={1600} height={1000} alt={ru?"Интерфейс рейтинга сервисов на экране ноутбука":"Service rankings interface on a laptop screen"} unoptimized preload/></div></div>
     <section className="story-summary" aria-labelledby="story-summary-title">
       <div className="story-section-label"><span className="kicker">{ru?"О ПРОЕКТЕ":"PROJECT SUMMARY"}</span><h2 id="story-summary-title">{ru?"Коротко о работе":"At a glance"}</h2></div>
       <div className="story-summary-grid">

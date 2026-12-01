@@ -1,5 +1,5 @@
 "use client";
-import {FilteredProjectGrid,LocalizedShell} from "../components";
+import {FilteredProjectGrid,LocalizedShell,PortfolioLink} from "../components";
 import "./product-portfolio.css";
 
 export default function ProductPortfolio(){return <LocalizedShell>{ru=><div className="ux-profile">
@@ -21,6 +21,7 @@ export default function ProductPortfolio(){return <LocalizedShell>{ru=><div clas
  <section className="ux-profile-cases" id="cases">
   <header className="ux-profile-cases-heading"><h2>{ru?"ПРОЕКТЫ / UX·UI":"WORK / UX·UI"}</h2></header>
   <FilteredProjectGrid ru={ru}/>
+  <PortfolioLink className="catalog-figma-floating" href="https://www.figma.com/design/TeiQJqa4EVQF5sKnjIWP1h/Portfolio-Ux-Ui" label="FIGMA" newTab/>
  </section>
 
  </div>}</LocalizedShell>}
