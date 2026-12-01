@@ -9,17 +9,39 @@
 .ux-profile-cases{padding-top:var(--profile-section-gap);scroll-margin-top:100px}
 .ux-profile-cases-heading{padding-bottom:var(--profile-gap);border-bottom:var(--profile-rule)}
 .ux-profile-cases-heading h2{font-size:clamp(28px,3vw,44px);font-weight:400;line-height:1.08;margin:0}
-.ux-profile .work-gallery-head{position:static;padding-block:var(--profile-gap);border:0}
+.ux-profile :is(.work-gallery-head,.graphic-gallery-head){position:static;padding-block:var(--profile-gap);border:0}
 @media(max-width:900px){
  .ux-profile{--profile-section-gap:32px;--profile-gap:20px}
  .ux-profile .about-grid{grid-template-columns:1fr}
  .ux-profile .about-grid>div{padding:var(--profile-gap) 0;border:0;border-top:var(--profile-rule)}
  .ux-profile .about-grid>div:first-child{border-top:0}
  .ux-profile .about-grid ul{padding-top:12px}
- .ux-profile .work-gallery-head .graphic-filters{flex-wrap:wrap;overflow:visible}
+ .ux-profile :is(.work-gallery-head,.graphic-gallery-head) .graphic-filters{flex-wrap:wrap;overflow:visible}
 }
 
 .catalog-figma-floating{position:fixed;right:max(24px,env(safe-area-inset-right));bottom:max(26px,env(safe-area-inset-bottom));z-index:7}
 @media(max-width:600px){
  .catalog-figma-floating{right:16px;bottom:max(16px,env(safe-area-inset-bottom));min-width:108px}
+}
+
+.graphic-profile .about-intro h1{font-size:clamp(28px,5.4vw,84px)}
+
+.graphic-profile .graphic-gallery.is-grid .graphic-project-grid{
+ display:grid;
+ grid-template-columns:repeat(4,minmax(0,1fr));
+ gap:var(--gallery-gap);
+}
+.graphic-profile .graphic-gallery.is-grid .graphic-project-card{margin:0}
+.graphic-profile .graphic-gallery.is-grid .graphic-project-card .graphic-project-visual{aspect-ratio:16/9}
+.graphic-profile .graphic-project-visual.brandbook img{object-fit:contain}
+.graphic-profile .graphic-project-card .case-card-overlay h2{font-size:clamp(16px,1.45vw,25px);line-height:1.1}
+.graphic-profile .graphic-project-card .case-card-overlay p{font-size:clamp(9px,.62vw,11px)}
+@media(max-width:1200px){
+ .graphic-profile .graphic-gallery.is-grid .graphic-project-grid{grid-template-columns:repeat(3,minmax(0,1fr))}
+}
+@media(max-width:900px){
+ .graphic-profile .graphic-gallery.is-grid .graphic-project-grid{grid-template-columns:repeat(2,minmax(0,1fr))}
+}
+@media(max-width:540px){
+ .graphic-profile .graphic-gallery.is-grid .graphic-project-grid{grid-template-columns:1fr}
 }
