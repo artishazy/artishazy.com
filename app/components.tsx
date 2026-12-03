@@ -278,10 +278,12 @@ export function Footer({ru=false}:{ru?:boolean}={}){return <footer className="si
 export function PageTitle({index,label,title,description,level=1}:{index:string;label:string;title:string;description:string;level?:1|2}){const Heading=level===1?"h1":"h2";return <section className="page-title"><div className="kicker">{index}—{label}</div><Heading>{title}</Heading><p>{description}</p></section>}
 export const works=[
  {id:"03",slug:"colorist",title:"COLORIST",tagsEn:"iOS · PRODUCT DESIGN",tagsRu:"iOS · ПРОДУКТОВЫЙ ДИЗАЙН",tone:"colorist-artwork",category:"mobile" as WorkCategory},
+ {id:"04",slug:"patina",title:"PATINA",tagsEn:"VINTAGE MARKETPLACE · UX/UI",tagsRu:"ВИНТАЖНЫЙ МАРКЕТПЛЕЙС · UX/UI",tone:"patina-artwork",category:"web" as WorkCategory},
  {id:"01",slug:"rankings",title:"RANKINGS DESIGN SYSTEM",titleRu:"ДИЗАЙН-СИСТЕМА РЕЙТИНГОВ",tagsEn:"FINANCIAL MONITORING · UX/UI",tagsRu:"ФИНАНСОВЫЙ МОНИТОРИНГ · UX/UI",tone:"monitoring",category:"web" as WorkCategory},
  {id:"05",slug:"rankings-builder",title:"BUILDER",titleRu:"КОНСТРУКТОР",tagsEn:"PRODUCT · ADMIN PANEL · UX/UI",tagsRu:"ПРОДУКТ · АДМИН-ПАНЕЛЬ · UX/UI",tone:"monitoring",category:"web" as WorkCategory},
 ];
 function ProjectArtwork({slug,index}:{slug:string;index:number}){
+  if(slug==="patina")return <Image className="case-screen-cover" src="/work/patina/cover.jpg" alt="" width={1400} height={788} unoptimized/>;
   if(slug==="colorist")return <Image className="case-screen-cover colorist-screen-cover" src="/work/colorist/cover-render.jpg" alt="" width={1800} height={1350} unoptimized/>;
   if(slug==="rankings-builder")return <Image className="case-screen-cover builder-screen-cover" src="/work/rankings/builder-laptop-cover.jpg" alt="" width={1600} height={1000} unoptimized/>;
   if(slug==="rankings")return <Image className="case-screen-cover rankings-screen-cover" src="/work/rankings/laptop-cover.jpg" alt="" width={1600} height={1000} unoptimized/>;

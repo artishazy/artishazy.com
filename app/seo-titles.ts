@@ -31,6 +31,10 @@ export const localizedTitles:Record<string,[string,string]>={
     "DREAMY / SLEEP APP — art_is_hazy",
     "DREAMY / SLEEP APP — art_is_hazy"
   ],
+  "/work/patina": [
+    "Patina — маркетплейс винтажной одежды — art_is_hazy",
+    "Patina — Vintage Clothing Marketplace — art_is_hazy"
+  ],
   "/work/colorist": [
     "Colorist — art_is_hazy",
     "Colorist — art_is_hazy"

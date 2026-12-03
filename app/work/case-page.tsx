@@ -2,6 +2,7 @@
 
 import {ArrowIcon,PortfolioLink,LocalizedShell,useProjectNavPress,works} from "../components";
 import {ExnodeDesignSystem} from "./rankings/design-system";
+import {PatinaCase} from "./patina/patina-case";
 import {ColoristCase} from "./colorist/colorist-case";
 import {BuilderCase} from "./rankings-builder/builder-case";
 
@@ -23,6 +24,7 @@ export function CasePage({slug}:{slug:string}){
   return <LocalizedShell>{ru=>{
     if(slug==="rankings")return <><ExnodeDesignSystem ru={ru}/><CaseProjectNav slug={slug} ru={ru}/></>;
     if(slug==="rankings-builder")return <><BuilderCase ru={ru}/><CaseProjectNav slug={slug} ru={ru}/></>;
+    if(slug==="patina")return <><PatinaCase ru={ru}/><CaseProjectNav slug={slug} ru={ru}/></>;
     if(slug==="colorist")return <><ColoristCase ru={ru}/><CaseProjectNav slug={slug} ru={ru}/></>;
     const detail=caseDetails[slug];
     const p=ru?detail.ru:detail.en;
@@ -55,16 +57,17 @@ function CaseProjectNav({slug,ru}:{slug:string;ru:boolean}){
   const current=Math.max(0,works.findIndex(work=>work.slug===slug));
   const previous=works[(current-1+works.length)%works.length];
   const next=works[(current+1)%works.length];
-  const compact=slug==="rankings" || slug==="rankings-builder" || slug==="colorist";
+  const compact=slug==="rankings" || slug==="rankings-builder" || slug==="colorist" || slug==="patina";
   const navLabels:Record<string,{title:[string,string];category:[string,string]}>={
     rankings:{title:["Дизайн-система","Design system"],category:["Финансовый мониторинг","Financial monitoring"]},
     "rankings-builder":{title:["Конструктор","Builder"],category:["Финансовый мониторинг","Financial monitoring"]},
+    patina:{title:["Patina","Patina"],category:["Винтажный маркетплейс","Vintage marketplace"]},
     landings:{title:["Лендинги","Landings"],category:["Веб-дизайн","Web design"]},
     dreamy:{title:["Dreamy","Dreamy"],category:["Мобильное приложение","Mobile app"]},
   };
   if(compact){
     const title=(work:typeof works[number])=>navLabels[work.slug]?.title[ru?0:1] ?? (ru ? work.titleRu ?? work.title : work.title);
-    return <nav className={`brandbook-project-switcher ${slug==="colorist"?"colorist-project-switcher":"rankings-project-switcher"}`} aria-label={ru?"Навигация между кейсами":"Case study navigation"}>
+    return <nav className={`brandbook-project-switcher ${slug==="patina"?"case-study-switcher":slug==="colorist"?"colorist-project-switcher":"rankings-project-switcher"}`} aria-label={ru?"Навигация между кейсами":"Case study navigation"}>
       <div className="brandbook-project-switcher-secondary" data-steady-cursor>
         <a href={`/work/${previous.slug}`} onClick={press}><ArrowIcon direction="left"/><span>{ru?"ПРЕДЫДУЩИЙ":"PREVIOUS"}</span><strong>{title(previous)}</strong></a>
         <a href="/work" onClick={press}><span>{ru?"ВСЕ ПРОЕКТЫ":"ALL PROJECTS"}</span><ArrowIcon direction="up-right"/></a>
