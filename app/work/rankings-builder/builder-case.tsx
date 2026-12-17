@@ -1,7 +1,7 @@
 "use client";
 
 import Image from "next/image";
-import {useState, type ReactNode} from "react";
+import {useEffect, useRef, useState, type ReactNode} from "react";
 import {ArrowIcon, PortfolioLink} from "../../components";
 import {CaseStudyHeader, CaseStudyStages} from "../case-study";
 import {Switch} from "./builder-switch";
@@ -158,7 +158,45 @@ function Dependencies({t}: {t: Translate}) {
   </section>;
 }
 
+function RatingExample({t, preview = false}: {t: Translate; preview?: boolean}) {
+  const columns = [
+    [t("Комиссия", "Fee"), t("текст", "text")],
+    [t("Кол-во", "Qty"), "number"],
+    [t("Цена", "Price"), "range"],
+    [t("Оценка", "Rating"), "rating"],
+  ];
+  const rows = [
+    [t("от 11.4%", "from 11.4%"), "32", "1 000–2 000", "4.7"],
+    ["14%", "32", t("до 1 000", "up to 1 000"), "4.7"],
+    [t("до 13.1%", "up to 13.1%"), "32", "1 000–2 000", "4.7"],
+  ];
+  return <div className="rb-rating-example">
+    <table>
+      <caption>{preview ? t("На клиенте", "Customer view") : t("Данные", "Data")}</caption>
+      <thead><tr>{columns.map(([label, type]) => <th key={type} scope="col">
+        {label}{!preview && <small>{type}</small>}
+      </th>)}</tr></thead>
+      <tbody>{rows.map(([fee, quantity, price, rating]) => <tr key={fee}>
+        <td>{fee}</td><td>{quantity}</td><td>{price}</td>
+        <td>{preview ? <span>{rating}<small>{t("Хорошо", "Good")}</small></span> : rating}</td>
+      </tr>)}</tbody>
+    </table>
+  </div>;
+}
+
 function FieldExamples({t}: {t: Translate}) {
+  const preview = useRef<HTMLDetailsElement>(null);
+  useEffect(() => {
+    const revealPreview = () => {
+      if (location.hash !== "#builder-preview" || !preview.current) return;
+      preview.current.open = true;
+      preview.current.scrollIntoView({block: "start"});
+    };
+    revealPreview();
+    window.addEventListener("hashchange", revealPreview);
+    return () => window.removeEventListener("hashchange", revealPreview);
+  }, []);
+
   return <div className="rb-more">
     <details>
       <summary>{t("Как столбцы связаны со строками и фильтрами?", "How do columns shape rows and filters?")}</summary>
@@ -187,16 +225,12 @@ function FieldExamples({t}: {t: Translate}) {
       <summary>{t("Что исчезнет вместе с полем?", "What disappears with a field?")}</summary>
       <p>{t("Если убрать «Город» из ячейки, вместе с ним исчезнет тег «г. Москва». Я добавил предупреждение, чтобы редактор видел это до подтверждения.", "Removing City from the cell also removes the Moscow tag. I added a warning so editors can see this before confirming.")}</p>
     </details>
-    <details>
+    <details ref={preview}>
       <summary>{t("Что видит редактор до публикации?", "What can editors preview before publishing?")}</summary>
       <p id="builder-preview">{t("Я разделил ввод данных и предпросмотр на две вкладки. Например, в первой редактор работает с числом 4.7, во второй видит, какой цвет и подпись получит оценка.", "I split editing and preview into two tabs. The first takes a number like 4.7. The second shows the colour and label that will accompany it.")}</p>
       <div className="case-study-feature-grid rb-pair">
-        <Exhibit variant="data" caption={t("«Данные» · числовое значение", "Data · the stored value")}>
-          <Shot file="workflow/table-schema-detail" width={1186} height={322} alt={t("В столбце «Оценка» хранится 4.7", "The Rating column stores 4.7")}/>
-        </Exhibit>
-        <Exhibit variant="preview" caption={t("«На клиенте» · предпросмотр в админке", "Customer view · preview in the admin tool")}>
-          <Shot file="workflow/table-presentation-detail" width={1186} height={322} alt={t("Зелёная оценка 4.7 с подписью «Хорошо»", "A green 4.7 rating labelled Good")}/>
-        </Exhibit>
+        <RatingExample t={t}/>
+        <RatingExample t={t} preview/>
       </div>
     </details>
   </div>;
@@ -302,7 +336,8 @@ function TextBlocks({t}: {t: Translate}) {
 }
 
 function Banner({t}: {t: Translate}) {
-  const [local, setLocal] = useState(true);
+  const [local, setLocal] = useState(false);
+  const [assembled, setAssembled] = useState(false);
   const [phone, setPhone] = useState(false);
   return <section className="case-study-section" id="builder-banner">
     <h2 className="case-study-heading">{t("Баннер из трёх зон", "A banner in three zones")}</h2>
@@ -321,19 +356,28 @@ function Banner({t}: {t: Translate}) {
     </div>
     <div className="case-study-feature-grid rb-iteration" id="builder-layers">
       <figure className="ranking-frame rb-exhibit" id="rb-layer-model">
-        <div className="rb-board rb-model" data-local={local} aria-hidden="true">
-          <div className="rb-planes">
-            <div className="rb-plane rb-back"><div/><div/><div/></div>
-            <div className="rb-plane rb-art">
-              {["logo", "text", "picture"].map(zone => <div key={zone}>
+        <div className="rb-board rb-model" data-local={local} data-assembled={assembled}>
+          <div className="rb-stage" aria-hidden="true">
+            <div className="rb-planes">
+              <div className="rb-plane rb-back"><div/><div/><div/></div>
+              <div className="rb-plane rb-art">
                 <Shot file="workflow/banner-output-desktop" width={1133} height={137} alt=""/>
-              </div>)}
+                {["logo", "text", "picture"].map(zone => <div key={zone}>
+                  <Shot file="workflow/banner-output-desktop" width={1133} height={137} alt=""/>
+                </div>)}
+              </div>
+              <div className="rb-plane rb-front"><div/><div/><div/></div>
             </div>
-            <div className="rb-plane rb-front"><div/><div/><div/></div>
           </div>
+          <button type="button" className="rb-assemble" onClick={() => setAssembled(!assembled)}>
+            {assembled ? t("Показать слои", "Show layers") : t("Собрать баннер", "Assemble banner")}
+          </button>
         </div>
-        <figcaption className="visually-hidden">{local ? t("У каждой зоны свой порядок файлов", "Each zone has its own layer order")
-          : t("Два общих слоя над зонами и под ними", "Two shared layers span all three zones")}</figcaption>
+        <figcaption className="visually-hidden" aria-live="polite">
+          {assembled ? t("Логотип, текст и иллюстрация образуют единый баннер Bitget.", "The logo, copy and illustration form one continuous Bitget banner.")
+            : local ? t("У каждой зоны свой порядок файлов", "Each zone has its own layer order")
+            : t("Два общих слоя над зонами и под ними", "Two shared layers span all three zones")}
+        </figcaption>
       </figure>
       <div className="case-study-feature-list">
         <article>
@@ -344,7 +388,10 @@ function Banner({t}: {t: Translate}) {
           <h3>{t("Как менялся прототип", "How the prototype evolved")}</h3>
           <Switch label={t("Версия прототипа баннера", "Banner prototype version")}
             options={[t("v53 · Общие слои", "v53 · Shared layers"), t("v54 · Внутри зон", "v54 · By zone")]}
-            second={local} select={setLocal} target="rb-layer-model"/>
+            second={local} select={next => {
+              setLocal(next);
+              setAssembled(false);
+            }} target="rb-layer-model"/>
           <p aria-live="polite">{local
             ? t("В v54 я перенёс управление слоями внутрь зоны. Теперь можно поднять логотип над декором, не меняя соседние зоны.", "In v54 I moved layer controls into each zone. Editors can bring the logo forward without rearranging the other zones.")
             : t("В v53 верхний и нижний слои были общими. Чтобы поднять логотип над декором, приходилось переключаться между зоной и общими слоями.", "In v53 the top and bottom layers spanned the banner. Moving the logo in front of the artwork meant switching between zone and shared controls.")}</p>

@@ -53,3 +53,19 @@ test('homepage retains portfolio projects and shows ArtStation work in the art g
  for(const path of ['/work/dreamy','/work/landings'])assert.ok(!html.includes(`href="${path}"`),path);
  assert.ok(html.includes('https://t.me/art_is_hazy'));
 });
+
+test('internal section links point to an existing element in the static export',async()=>{
+ const pages=new Map();
+ for(const route of [...routes,'/404','/v2']) pages.set(route,await htmlFor(route));
+ for(const [route,html] of pages){
+  for(const {href} of tags(html,'a')){
+   if(!href)continue;
+   const url=new URL(href,site+route);
+   if(url.origin!==site||!url.hash)continue;
+   const target=url.pathname.replace(/\/$/,'')||'/';
+   const destination=pages.get(target)??await htmlFor(target);
+   const id=decodeURIComponent(url.hash.slice(1));
+   assert.ok(destination.includes(` id="${id}"`),`${route} links to missing section ${href}`);
+  }
+ }
+});

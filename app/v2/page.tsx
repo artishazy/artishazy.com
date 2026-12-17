@@ -1,8 +1,7 @@
 "use client";
 
 import {useEffect,useState} from "react";
-import Link from "next/link";
-import {ArrowIcon} from "../components";
+import {ArrowIcon, PortfolioLink} from "../components";
 
 const BORZOI=String.raw`                 __
             ____/  \__
@@ -149,7 +148,7 @@ export default function VariantTwo(){
     <footer className="v2-footer" id="v2-contact">
       <p>ЕСТЬ ЗАДАЧА?</p>
       <a href="mailto:hello@artishazy.com">ДАВАЙТЕ<br/>СДЕЛАЕМ<br/><span>СТРАННО</span></a>
-      <div><span>ART_IS_HAZY® / MOSCOW</span><span>© 2026</span><Link href="/">ВЕРСИЯ 01 <ArrowIcon direction="up-right"/></Link></div>
+      <div><span>ART_IS_HAZY® / MOSCOW</span><span>© 2026</span><PortfolioLink href="/" label="ВЕРСИЯ 01"/></div>
       <pre>{BORZOI}</pre>
     </footer>
   </main>;

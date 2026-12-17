@@ -4,6 +4,7 @@ export type BrandbookProject={
   titleRu:string;
   titleEn:string;
   name:string;
+  nameEn:string;
   year:string;
   statusRu:string;
   statusEn:string;
@@ -32,7 +33,7 @@ const page=(slug:string,index:number)=>`${root}/${slug}/page-${String(index).pad
 
 export const brandbooks:BrandbookProject[]=[
   {
-    id:"01",slug:"wave-identity",name:"ВОЛНА",year:"2025",
+    id:"01",slug:"wave-identity",name:"ВОЛНА",nameEn:"VOLNA",year:"2025",
     titleRu:"ВОЛНА / БРЕНДБУК",titleEn:"VOLNA / BRAND BOOK",
     statusRu:"РЕАЛЬНЫЙ ПРОЕКТ",statusEn:"REAL-WORLD PROJECT",
     roleRu:"АЙДЕНТИКА · БРЕНДБУК · НОСИТЕЛИ",roleEn:"IDENTITY · BRAND BOOK · APPLICATIONS",
@@ -49,7 +50,7 @@ export const brandbooks:BrandbookProject[]=[
     pages:[1,2,4,5,7,8,10,11,12].map(index=>page("wave",index)),
   },
   {
-    id:"02",slug:"rysya-zoo",name:"РЫСЯ",year:"2024",
+    id:"02",slug:"rysya-zoo",name:"РЫСЯ",nameEn:"RYSYA",year:"2024",
     titleRu:"РЫСЯ / ЗООПАРК СИБИРИ",titleEn:"RYSYA / SIBERIAN ZOO",
     statusRu:"КОНЦЕПТУАЛЬНЫЙ ПРОЕКТ",statusEn:"CONCEPT PROJECT",
     roleRu:"АЙДЕНТИКА · ИЛЛЮСТРАЦИЯ · МАСКОТ",roleEn:"IDENTITY · ILLUSTRATION · MASCOT",
@@ -66,7 +67,7 @@ export const brandbooks:BrandbookProject[]=[
     pages:[1,3,5,6,8,9,12,14,16,17,19,20].map(index=>page("rysya",index)),
   },
   {
-    id:"03",slug:"schrott-redesign",name:"ШРОТТ",year:"2025",
+    id:"03",slug:"schrott-redesign",name:"ШРОТТ",nameEn:"SCHROTT",year:"2025",
     titleRu:"ШРОТТ / РЕДИЗАЙН БРЕНДБУКА",titleEn:"SCHROTT / BRAND BOOK REDESIGN",
     statusRu:"РЕДИЗАЙН РЕАЛЬНОГО БРЕНДА",statusEn:"REAL BRAND REDESIGN",
     roleRu:"АУДИТ · РЕДИЗАЙН ГАЙДЛАЙНА · НОСИТЕЛИ",roleEn:"AUDIT · GUIDELINE REDESIGN · APPLICATIONS",
@@ -86,7 +87,7 @@ export const brandbooks:BrandbookProject[]=[
     beforeEn:"The original 2019 brand book contained strong industrial material and many applications, but its layout competed with the brand itself. The new edition preserves the foundation while simplifying the document logic.",
   },
   {
-    id:"04",slug:"lava-lighting",name:"LAVA",year:"2025",
+    id:"04",slug:"lava-lighting",name:"LAVA",nameEn:"LAVA",year:"2025",
     titleRu:"LAVA / СВЕТ И DIGITAL",titleEn:"LAVA / LIGHT AND DIGITAL",
     statusRu:"КОНЦЕПТУАЛЬНЫЙ ПРОЕКТ",statusEn:"CONCEPT PROJECT",
     roleRu:"АЙДЕНТИКА · DIGITAL-ГАЙДЛАЙН · UI",roleEn:"IDENTITY · DIGITAL GUIDELINE · UI",
@@ -103,7 +104,7 @@ export const brandbooks:BrandbookProject[]=[
     pages:[1,2,3,4,5,6,8,10,11,12].map(index=>page("lava",index)),
   },
   {
-    id:"05",slug:"maru-onigiri",name:"MARU",year:"2025",
+    id:"05",slug:"maru-onigiri",name:"MARU",nameEn:"MARU",year:"2025",
     titleRu:"MARU / УПАКОВКА ОНИГИРИ",titleEn:"MARU / ONIGIRI PACKAGING",
     statusRu:"КОНЦЕПТУАЛЬНЫЙ ПРОЕКТ",statusEn:"CONCEPT PROJECT",
     roleRu:"АЙДЕНТИКА · УПАКОВКА · 3D-МОКАПЫ",roleEn:"IDENTITY · PACKAGING · 3D MOCKUPS",

@@ -28,7 +28,7 @@ export default function BrandbookPage({slug}:{slug:string}){
     </section>
 
     <figure className="brandbook-cover">
-      <Image src={project.cover} alt={ru?`Обложка брендбука ${project.name}`:`${project.name} brand book cover`} width={1920} height={1080} priority unoptimized/>
+      <Image src={project.cover} alt={ru?`Обложка брендбука ${project.name}`:`${project.nameEn} brand book cover`} width={1920} height={1080} priority unoptimized/>
     </figure>
 
     <section className="brandbook-story">
@@ -48,15 +48,15 @@ export default function BrandbookPage({slug}:{slug:string}){
 
     <section className="brandbook-pages-section">
       <div className="brandbook-section-head"><div><span className="kicker">{project.before?"03":"02"}—{ru?"СИСТЕМА":"SYSTEM"}</span><h2>{ru?"ВЫБРАННЫЕ СТРАНИЦЫ":"SELECTED PAGES"}</h2></div><a className="brandbook-pdf-link" href={project.pdf} target="_blank" rel="noreferrer">{ru?"ОТКРЫТЬ ВЕСЬ PDF":"OPEN FULL PDF"}<ArrowIcon direction="up-right"/></a></div>
-      <div className="brandbook-pages">{project.pages.slice(1).map(src=><figure key={src}><Image src={src} alt={ru?`${project.name}, страница брендбука ${pageNumber(src)}`:`${project.name} brand book page ${pageNumber(src)}`} width={1920} height={1080} loading="lazy" unoptimized/><figcaption>{ru?"СТРАНИЦА":"PAGE"} {pageNumber(src)}</figcaption></figure>)}</div>
+      <div className="brandbook-pages">{project.pages.slice(1).map(src=><figure key={src}><Image src={src} alt={ru?`${project.name}, страница брендбука ${pageNumber(src)}`:`${project.nameEn} brand book page ${pageNumber(src)}`} width={1920} height={1080} loading="lazy" unoptimized/><figcaption>{ru?"СТРАНИЦА":"PAGE"} {pageNumber(src)}</figcaption></figure>)}</div>
     </section>
 
     <nav className="brandbook-project-switcher" aria-label={ru?"Другие брендбуки":"Other brand books"}>
       <div className="brandbook-project-switcher-secondary" data-steady-cursor>
-        <a href={`/graphic/${previous.slug}`} onClick={press}><ArrowIcon direction="left"/><span>{ru?"ПРЕДЫДУЩИЙ":"PREVIOUS"}</span><strong>{previous.name}</strong></a>
+        <a href={`/graphic/${previous.slug}`} onClick={press}><ArrowIcon direction="left"/><span>{ru?"ПРЕДЫДУЩИЙ":"PREVIOUS"}</span><strong>{ru ? previous.name : previous.nameEn}</strong></a>
         <a href="/graphic" onClick={press}><span>{ru?"ВСЕ ПРОЕКТЫ":"ALL PROJECTS"}</span><ArrowIcon direction="up-right"/></a>
       </div>
-      <PortfolioLink className="brandbook-next-link" href={`/graphic/${next.slug}`} label={`${ru?"СЛЕДУЮЩИЙ ПРОЕКТ":"NEXT PROJECT"} — ${next.name}`} variant="solid" direction="right" full/>
+      <PortfolioLink className="brandbook-next-link" href={`/graphic/${next.slug}`} label={`${ru?"СЛЕДУЮЩИЙ ПРОЕКТ":"NEXT PROJECT"} — ${ru ? next.name : next.nameEn}`} variant="solid" direction="right" full/>
     </nav>
   </>}</LocalizedShell>;
 }

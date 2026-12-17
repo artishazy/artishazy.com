@@ -615,7 +615,7 @@
 }
 
 @media (max-width: 360px) {
-  .patina-persona { grid-template-columns: minmax(0, 1fr); }
+  .patina-empathy, .patina-persona { grid-template-columns: minmax(0, 1fr); }
   .patina-persona img { max-width: 140px; }
   .patina-journey-steps { grid-template-columns: repeat(3, minmax(0, 1fr)); }
 }

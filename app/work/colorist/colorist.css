@@ -611,7 +611,6 @@
 .colorist-research-mark-score span { color: var(--research-muted); font-size: 14px; letter-spacing: normal; }
 
 @media (max-width: 480px) {
-  .colorist-research-mark-copy { column-gap: var(--space-2); padding-inline-end: 0; }
-  .colorist-research-mark-copy h3 { grid-column: 1 / -1; }
-  .colorist-research-mark-score { grid-row: 2; }
+  .colorist-research-mark-copy { grid-template-columns: minmax(0, 1fr); padding-inline-end: 0; }
+  .colorist-research-mark-score { grid-area: auto; }
 }

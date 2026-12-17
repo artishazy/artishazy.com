@@ -20,7 +20,14 @@ export default function KnightParticles({ embedded = false, ru = true, initialLi
   const openViewer = useRef<HTMLButtonElement>(null);
   const palette = useRef(initialLight);
   const [light, setLight] = useState(initialLight);
-  const [status, setStatus] = useState("Загружаю модель…");
+  const [modelState, setStatus] = useState<"loading" | "webgl" | "geometry" | "failed" | "ready">("loading");
+  const status = {
+    loading: ru ? "Загружаю модель…" : "Loading model…",
+    webgl: ru ? "Для просмотра нужен WebGL." : "WebGL is required to view the model.",
+    geometry: ru ? "Не удалось прочитать геометрию модели." : "Could not read the model geometry.",
+    failed: ru ? "Не удалось загрузить модель." : "Could not load the model.",
+    ready: "",
+  }[modelState];
 
   useEffect(() => {
     const host = stage.current!;
@@ -29,7 +36,7 @@ export default function KnightParticles({ embedded = false, ru = true, initialLi
     try {
       renderer = new THREE.WebGLRenderer({ alpha: true });
     } catch {
-      const notification = requestAnimationFrame(() => setStatus("Для просмотра нужен WebGL."));
+      const notification = requestAnimationFrame(() => setStatus("webgl"));
       return () => cancelAnimationFrame(notification);
     }
     renderer.setPixelRatio(Math.min(window.devicePixelRatio, 2));
@@ -347,9 +354,9 @@ export default function KnightParticles({ embedded = false, ru = true, initialLi
         points.frustumCulled = false;
         figure.add(points);
         started = performance.now();
-        setStatus("");
+        setStatus("ready");
       } catch {
-        if (!disposed) setStatus("Не удалось прочитать геометрию модели.");
+        if (!disposed) setStatus("geometry");
       } finally {
         const textures = new Set<THREE.Texture>();
         model.traverse((object) => {
@@ -363,7 +370,7 @@ export default function KnightParticles({ embedded = false, ru = true, initialLi
         });
         textures.forEach((map) => map.dispose());
       }
-    }, undefined, () => { if (!disposed) setStatus("Не удалось загрузить модель."); });
+    }, undefined, () => { if (!disposed) setStatus("failed"); });
 
     function resize() {
       const width = Math.max(1, host.clientWidth);
