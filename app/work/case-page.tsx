@@ -60,7 +60,7 @@ function CaseProjectNav({slug,ru}:{slug:string;ru:boolean}){
   const compact=slug==="rankings" || slug==="rankings-builder" || slug==="colorist" || slug==="patina";
   const navLabels:Record<string,{title:[string,string];category:[string,string]}>={
     rankings:{title:["Дизайн-система","Design system"],category:["Финансовый мониторинг","Financial monitoring"]},
-    "rankings-builder":{title:["Конструктор","Builder"],category:["Финансовый мониторинг","Financial monitoring"]},
+    "rankings-builder":{title:["Конструктор","Ranking Builder"],category:["Финансовый мониторинг","Financial monitoring"]},
     patina:{title:["Patina","Patina"],category:["Винтажный маркетплейс","Vintage marketplace"]},
     landings:{title:["Лендинги","Landings"],category:["Веб-дизайн","Web design"]},
     dreamy:{title:["Dreamy","Dreamy"],category:["Мобильное приложение","Mobile app"]},

@@ -9,7 +9,6 @@ import "./patina.css";
 const figmaUrl = "https://www.figma.com/design/TeiQJqa4EVQF5sKnjIWP1h/Portfolio-Ux-Ui?node-id=4001-221";
 
 const screenshots = {
-  cover: [1400, 788],
   persona: [248, 372],
   editorial: [1920, 1080],
   catalog: [1920, 1080],
@@ -60,14 +59,19 @@ function PatinaHero({ru}: {ru: boolean}) {
   }, [playing]);
 
   return <div ref={videos} className="patina-motion">
-    <Screenshot name="cover" alt={ru ? "Мужское и женское направления на главной Patina" : "Menswear and womenswear on the Patina homepage"} priority/>
-    <div className="patina-motion-pair" aria-hidden="true">
+    <div className="patina-motion-pair patina-portraits" role="img"
+      aria-label={ru ? "Мужское и женское направления на главной Patina" : "Menswear and womenswear on the Patina homepage"}>
       {[
-        ["men.webm", ru ? "Мужское" : "Menswear"],
-        ["women.mp4", ru ? "Женское" : "Womenswear"],
+        ["men", ru ? "Мужское" : "Menswear"],
+        ["women", ru ? "Женское" : "Womenswear"],
       ].map(([clip, label]) => <div className="patina-motion-panel" key={clip}>
-        <video src={`/work/patina/${clip}`} muted loop playsInline preload="none"
-          onPlaying={event => { event.currentTarget.dataset.ready = "true"; }}/>
+        <video src={`/work/patina/${clip}.mp4`} poster={`/work/patina/${clip}-poster.jpg`} muted loop playsInline preload="metadata"
+          onEnded={event => {
+            if (!playing) return;
+            const video = event.currentTarget;
+            video.currentTime = 0;
+            void video.play().catch(() => {});
+          }}/>
         <span>{label}</span>
       </div>)}
     </div>

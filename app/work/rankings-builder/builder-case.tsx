@@ -1,94 +1,387 @@
 "use client";
-import {useRef} from "react";
-import {ArrowIcon,Cursor,SliderControls,useHorizontalTrack} from "../../components";
-import "../rankings/case-readability.css";
 
-const blockModals=[
- ["steps","Шаги","Steps"],["stages","Этапы","Stages"],["cards","Карточки","Cards"],
- ["tiles","Плитки","Tiles"],["list","Список","List"],["accordion","Раскрывающийся список","Accordion"],
- ["cta","CTA","CTA"],["note","Заметка","Note"],["quote","Цитата","Quote"],["links","Перелинковка","Related links"]
-];
+import Image from "next/image";
+import {useState, type ReactNode} from "react";
+import {ArrowIcon, PortfolioLink} from "../../components";
+import {CaseStudyHeader, CaseStudyStages} from "../case-study";
+import {Switch} from "./builder-switch";
+import "./builder-case.css";
 
-function BlockModalGallery({ru}:{ru:boolean}){
- const track=useRef<HTMLDivElement>(null);
- const dialog=useRef<HTMLDialogElement>(null);
- useHorizontalTrack(track);
- return <section className="story-section" id="block-modals">
-  <div className="story-copy"><span className="kicker">{ru?"КОНТЕНТНЫЕ БЛОКИ":"CONTENT BLOCKS"}</span><h2>{ru?"Модалки для каждого типа блока":"Dialogs for each block type"}</h2><p>{ru?"Для разных форматов контента спроектировал отдельные формы редактирования. В каждой собраны поля и настройки, необходимые для выбранного типа блока.":"I designed dedicated editing forms for different content formats, each with fields and settings specific to the selected block type."}</p></div>
-  <div className="graphic-gallery filter-library">
-   <div className="graphic-gallery-head"><SliderControls track={track} current={0} total={blockModals.length} ru={ru} hideCount/></div>
-   <div className="graphic-project-grid filter-library-grid" ref={track}>
-    {blockModals.map(item=><button type="button" data-slide data-case-card data-cursor-label={ru?"СМОТРЕТЬ":"VIEW"} className="project-card interactive filter-state-card" key={item[0]} onClick={()=>{dialog.current?.showModal();dialog.current?.focus();}}>
-     <div className="project-visual case-overlay-visual monitoring"><img src={`/work/rankings/builder-modal-${item[0]}.png`} alt={item[ru?1:2]} loading="lazy"/><div className="case-card-overlay"><h3>{item[ru?1:2]}</h3></div></div>
-    </button>)}
-   </div>
-  </div>
-  <dialog ref={dialog} className="rankings-viewer case-design-board builder-block-board" tabIndex={-1} aria-label={ru?"Макеты контентных блоков":"Content block designs"}>
-   <Cursor/>
-   <header className="design-board-bar"><h2>{ru?"Модалки контентных блоков":"Content block dialogs"}</h2><button className="case-back" onClick={()=>dialog.current?.close()}>{ru?"ЗАКРЫТЬ":"CLOSE"} ×</button></header>
-   <div className="design-board-scroll" data-smooth-preview>
-    <section className="design-board-group board-filters"><div className="design-board-grid">
-     {blockModals.map((item,index)=><figure key={item[0]}><div className="board-image" data-smooth-preview><img src={`/work/rankings/builder-modal-${item[0]}.png`} alt={item[ru?1:2]} loading="lazy"/></div><figcaption><span>{String(index+1).padStart(2,"0")}</span><p>{item[ru?1:2]}</p></figcaption></figure>)}
-    </div></section>
-   </div>
-  </dialog>
- </section>;
+type Translate = (ru: string, en: string) => string;
+const media = "/work/rankings-builder/";
+const figma = "https://www.figma.com/design/TeiQJqa4EVQF5sKnjIWP1h/Portfolio-Ux-Ui?node-id=6343-49108";
+
+function Shot({file, width, height, alt, priority = false}: {
+  file: string;
+  width: number;
+  height: number;
+  alt: string;
+  priority?: boolean;
+}) {
+  return <Image src={media + file + ".png"} width={width} height={height} unoptimized
+    alt={alt} loading={priority ? "eager" : "lazy"} fetchPriority={priority ? "high" : "auto"}/>;
 }
 
-export function BuilderCase({ru}:{ru:boolean}){
- const text=(r:string,e:string)=>ru?r:e;
- return <article className="rankings-design-case case-story builder-story">
-  <a className="case-back story-back" href="/work"><ArrowIcon direction="left"/>{text("ВСЕ ПРОЕКТЫ","ALL PROJECTS")}</a>
-  <div className="ranking-opening">
-   <header className="story-hero">
-    <div className="story-tags"><span>FINTECH</span><span>WEB / ADMIN</span></div>
-    <h1>{text("ВНУТРЕННИЙ «КОНСТРУКТОР»","INTERNAL BUILDER")}</h1>
-    <p>{text("В команде с аналитиком и разработчиками спроектировал большую часть внутренней админ-панели: редактор рейтингов, контентные блоки и настройки страниц.","Working with an analyst and developers, I designed a substantial part of the internal admin panel, including ranking editing, content blocks and page settings.")}</p>
-    <div className="hero-actions"><a href="https://www.figma.com/design/TeiQJqa4EVQF5sKnjIWP1h/Portfolio-Ux-Ui?node-id=6219-36478" target="_blank" rel="noreferrer">{text("КЕЙС В FIGMA","CASE IN FIGMA")}<ArrowIcon direction="up-right"/></a></div>
-   </header>
-   <figure className="builder-preview"><img src="/work/rankings/builder-table.png" width="1440" height="812" alt={text("Редактор таблицы рейтинга","Ranking table editor")}/></figure>
-  </div>
-  <section className="story-summary">
-   <div className="story-section-label"><span className="kicker">{text("О ПРОЕКТЕ","PROJECT SUMMARY")}</span><h2>{text("Коротко о работе","At a glance")}</h2></div>
-   <div className="story-summary-grid">
-    <div className="story-goals"><h3>{text("Задачи","Objectives")}</h3><ul>
-     <li>{text("Спроектировать управление страницами и контентом продукта.","Design page and content management.")}</li>
-     <li>{text("Предусмотреть сборку рейтингов с разными типами данных.","Support ranking tables with different data types.")}</li>
-     <li>{text("Сгруппировать настройки по редакторским задачам.","Organize settings around editorial tasks.")}</li>
-    </ul></div>
-    <dl><div><dt>{text("РОЛЬ","ROLE")}</dt><dd>UX/UI {text("дизайнер","designer")}</dd></div><div><dt>{text("ФОРМАТ","ENGAGEMENT")}</dt><dd>{text("Коммерческий проект","Commercial project")}</dd></div><div><dt>{text("ВЗАИМОДЕЙСТВИЕ","COLLABORATION")}</dt><dd>{text("Аналитик и команда разработки","Analyst and development team")}</dd></div><div><dt>{text("ЗОНА ОТВЕТСТВЕННОСТИ","SCOPE")}</dt><dd>{text("Большая часть админ-панели: сценарии, UI и состояния","Structure, workflows, UI and states")}</dd></div></dl>
-   </div>
-  </section>
-  <section className="story-section">
-   <div className="story-copy"><span className="kicker">{text("ЗАДАЧА И ПОДХОД","PROBLEM AND APPROACH")}</span><h2>{text("Передать управление страницами команде","Give the team control over pages")}</h2><p>{text("Команде требовался инструмент, через который можно менять рейтинги и содержимое страниц без постоянного обращения к разработчикам. Я работал над большой частью админ-панели: от структуры разделов до сценариев редактирования таблиц, контентных блоков и баннеров.","The team relied on developers for content and settings changes. I brought ranking, page content and configuration tools into one builder, connected to the public ranking template and design system.")}</p></div>
-  </section>
-  <section className="story-section builder-feature">
-   <div className="story-copy"><span className="kicker">{text("ТАБЛИЦЫ","TABLES")}</span><h2>{text("Один редактор для разных рейтингов","Build rankings from column types")}</h2><p>{text("Рейтинги отличаются составом данных и колонок. Я спроектировал редактор, в котором структуру таблицы можно настроить под конкретную страницу. Тип колонки определяет, какие данные в ней вводятся и как они будут выглядеть в публичном рейтинге. Так конструктор связан с разработанной дизайн-системой.","Different rankings need numbers, names with logos, single and multiple selections, ranges and ratings. I designed column data types and their associated settings. Editors add rows and columns, fill cells and save the table.")}</p></div>
-   <figure className="builder-preview"><img src="/work/rankings/builder-table.png" width="1440" height="812" alt={text("Типы данных под заголовками колонок, добавление строк и столбцов","Data types beneath column headings and controls for adding rows and columns")} loading="lazy"/></figure>
-  </section>
-  <section className="story-section builder-feature">
-   <div className="story-copy"><span className="kicker">{text("НАВИГАЦИЯ И НАСТРОЙКИ","NAVIGATION AND SETTINGS")}</span><h2>{text("Управление страницей по разделам","Sections organized around editorial tasks")}</h2><p>{text("В одной админ-панели нужно было объединить работу с данными, контентом и настройками страницы. Сгруппировал связанные инструменты в разделы, чтобы редактор мог перейти к своей задаче и работать с её настройками в одном месте.","Table, SEO, copy, FAQ, articles and banners have dedicated sidebar sections. The SEO screen groups H1, introduction, Title, Description and breadcrumbs, with length counters and template controls beside the corresponding fields.")}</p></div>
-   <figure className="builder-preview"><img src="/work/rankings/builder-navigation.png" width="1440" height="864" alt={text("Боковая навигация и форма настройки SEO","Sidebar navigation and SEO configuration form")} loading="lazy"/></figure>
-  </section>
-  <section className="story-section builder-feature">
-   <div className="story-copy"><span className="kicker">{text("ПАРАМЕТРЫ КОЛОНОК","COLUMN SETTINGS")}</span><h2>{text("Проработал сценарии изменения таблицы","Settings follow the data type")}</h2><p>{text("Для таблицы подготовил сценарии добавления и редактирования строк и колонок, скрытия и удаления данных, закрепления и сортировки. Формы настройки зависят от типа данных. Это позволяет менять структуру рейтинга в рамках одного редактора.","I designed column editing forms. The fee column has a name, slug, number type, width and alignment. Row workflows cover adding, editing, hiding and deleting. Columns also support pinning and sorting.")}</p></div>
-   <figure className="builder-preview"><img src="/work/rankings/builder-column.png" width="1024" height="578" alt={text("Форма изменения колонки Комиссия","Fee column settings")} loading="lazy"/></figure>
-  </section>
-  <BlockModalGallery ru={ru}/>
-  <section className="story-section builder-feature">
-   <div className="story-copy"><span className="kicker">{text("БАННЕРЫ","BANNERS")}</span><h2>{text("Баннеры в системе управления контентом","Separate desktop and mobile configuration")}</h2><p>{text("Проработал управление баннерами и их адаптациями для десктопа и телефона. Редактор позволяет собрать баннер из подготовленных дизайнером слоёв и проверить результат в предпросмотре. Для загрузки и сохранения предусмотрены отдельные состояния.","The banner editor includes a preview, PNG layers for left, center and right zones, and background color or image settings. Desktop and Mobile have separate tabs. An empty banner has a message explaining what to add before saving.")}</p></div>
-   <figure className="builder-preview"><img src="/work/rankings/builder-banners.png" width="1024" height="569" alt={text("Редактор баннера с зонами загрузки слоёв","Banner editor with layer upload zones")} loading="lazy"/></figure>
-  </section>
-  <section className="story-section">
-   <div className="story-copy"><span className="kicker">{text("КОМАНДНАЯ РАБОТА","TEAMWORK")}</span><h2>{text("От требований к согласованным макетам","From requirements to agreed designs")}</h2><p>{text("Задачи и требования обсуждал с аналитиком и командой. Разбирался в структуре и ограничениях, проектировал сценарии и экраны в Figma. Показывал макеты команде, согласовывал решения и вносил правки по обратной связи. После согласования передавал макеты в разработку.","I discussed tasks and requirements with the analyst and team, examined structure and constraints, and designed workflows and screens in Figma. I reviewed designs with the team, agreed on solutions and revised them in response to feedback before handoff to development.")}</p></div>
-  </section>
-  <section className="story-section story-takeaways" id="takeaways">
-   <div className="story-copy"><span className="kicker">{text("ИТОГ","OUTCOME")}</span><h2>{text("Что входит в проект","What the project includes")}</h2></div>
-   <div className="story-lessons">
-    <div><h3>{text("Структура админ-панели","Admin structure")}</h3><p>{text("Структура разделов и сценарии работы с большой частью внутренней админ-панели.","Navigation between page and content management tasks.")}</p></div>
-    <div><h3>{text("Редактор рейтингов","Ranking editor")}</h3><p>{text("Редактор таблиц, типы данных и сценарии управления строками и колонками.","Tables with column types, settings and data editing actions.")}</p></div>
-    <div><h3>{text("Связь с дизайн-системой","Design system connection")}</h3><p>{text("Инструменты для наполнения страниц по правилам шаблона и дизайн-системы рейтингов.","Table assembly follows the structure and data types defined in the public ranking template.")}</p></div>
-   </div>
-  </section>
- </article>;
+function Exhibit({variant, caption, children}: {variant: string; caption: string; children: ReactNode}) {
+  return <figure className="ranking-frame rb-exhibit">
+    <div className={"rb-board rb-" + variant}>{children}</div>
+    <figcaption>{caption}</figcaption>
+  </figure>;
+}
+
+function Features({items}: {items: [string, string][]}) {
+  return <div className="case-study-feature-list">
+    {items.map(([title, text]) => <article key={title}>
+      <h3>{title}</h3>
+      <p>{text}</p>
+    </article>)}
+  </div>;
+}
+
+function CardTitle({title, children}: {title: string; children: ReactNode}) {
+  return <div className="rb-intro">
+    <h3>{title}</h3>
+    <p>{children}</p>
+  </div>;
+}
+
+function Cover({ru, t}: {ru: boolean; t: Translate}) {
+  return <CaseStudyHeader ru={ru} title={ru ? <>Конструк<span className="rb-kern">тор</span></> : "Ranking Builder"}
+    subtitle={t("Редактор финансовых рейтингов Exnode", "A builder for financial rankings at Exnode")}
+    description={t("Я отвечал за три раздела — таблицу, текстовые блоки и баннеры.", "I designed the table, text blocks and banner editor.")}
+    facts={[
+      [t("Роль", "Role"), t("Продуктовый дизайнер", "Product designer")],
+      [t("Платформа", "Platform"), t("Веб", "Web")],
+      [t("Статус", "Status"), t("Запущено", "Launched")],
+      [t("Команда", "Team"), t("Два дизайнера, аналитик и разработчики", "Two designers, an analyst and engineers")],
+    ]}>
+    <div className="rb-workspace">
+      <Shot file="composite-table" width={2880} height={1624} priority
+        alt={t("Предпросмотр рейтинга в конструкторе. Выделен столбец «Получаете».", "Ranking preview in the builder with the You receive column highlighted.")}/>
+      <span className="rb-selection" aria-hidden="true">
+        <svg viewBox="0 0 40 44"><path d="M4 3 36 26 21 27 12 40Z"/></svg>
+      </span>
+    </div>
+    <div className="rb-inspector">
+      <Shot file="composite-detail" width={1200} height={1328} priority
+        alt={t("В одной ячейке собраны сумма, валюта и город. Для города выбран вид тега.", "An editor combines an amount, currency and city in one cell and styles the city as a tag.")}/>
+    </div>
+  </CaseStudyHeader>;
+}
+
+function Brief({ru, t}: {ru: boolean; t: Translate}) {
+  return <>
+    <section className="case-study-section" id="builder-task">
+      <h2 className="case-study-heading">{t("Задача", "The challenge")}</h2>
+      <div className="case-study-feature-grid rb-overview">
+        <div className="rb-public">
+          <Shot file="public-ranking" width={2880} height={1600}
+            alt={t("Рейтинг сервисов для оплаты зарубежных подписок. Сервисы можно сравнить по комиссии, способу оплаты и оценке.", "A ranking of services for paying for overseas subscriptions, with fees, payment methods and ratings.")}/>
+        </div>
+        <Features items={[
+          [t("Как запускали рейтинги", "How rankings went live"),
+            t("Редакторы ждали разработчиков или собирали страницы в Тильде. Одни и те же блоки на соседних страницах выглядели по-разному.", "Editors waited for developers or built pages in Tilda. The same blocks looked different from one ranking to the next.")],
+          [t("Что нужно редактору", "What editors needed"),
+            t("Собрать рейтинг из готовых блоков и проверить до публикации, как посетители увидят таблицу, условия и рекламу.", "Editors needed to build a ranking from reusable blocks and preview the table, terms and ads before publishing.")],
+          [t("Общая таблица", "One table, several rankings"),
+            t("Одна таблица может стоять в нескольких рейтингах. Я показал редактору, какие страницы затронет удаление столбца.", "Several rankings can use the same table. I had to show editors which other pages would lose a column if they deleted it here.")],
+        ]}/>
+      </div>
+    </section>
+    <CaseStudyStages id="builder-stages" ru={ru} stages={[
+      [t("Анализ", "Analysis"), t("Требования аналитика", "Requirements"), t("Сценарии редактора", "Editor workflows"), t("Зависимости данных", "Data dependencies")],
+      [t("Проектирование", "Design"),
+        {label: t("Таблица", "Table"), href: "#builder-table"},
+        {label: t("Текстовые блоки", "Text blocks"), href: "#builder-content"},
+        {label: t("Зоны баннера", "Banner zones"), href: "#builder-banner"}],
+      [t("Прототип", "Prototyping"),
+        {label: t("Удаление столбца", "Column deletion"), href: "#builder-dependencies"},
+        {label: t("Предпросмотр", "Preview"), href: "#builder-preview"},
+        {label: t("Порядок слоёв", "Layer order"), href: "#builder-layers"}],
+    ]}/>
+  </>;
+}
+
+function Dependencies({t}: {t: Translate}) {
+  const [perUrl, setPerUrl] = useState(false);
+  const shared = "/ratings/forex";
+  const routes = [
+    ["/ratings/forex/commission", shared],
+    ["/ratings/crypto/commission", perUrl ? "/ratings/crypto" : shared],
+    ["/compare/brokers/commission", perUrl ? t("Ответ 404", "404 response") : shared],
+  ];
+  return <section className="case-study-section" id="builder-dependencies">
+    <h2 className="case-study-heading">{t("Скрытие и удаление столбца", "Hiding and deleting a column")}</h2>
+    <div className="rb-grid rb-impact">
+      <article className="case-study-panel rb-panel">
+        <CardTitle title={t("Скрыть на странице", "Hide on one page")}>
+          {t("Иногда столбец лишний только в одном рейтинге. Я добавил выбор страниц, где его нужно скрыть. Данные в таблице сохраняются.", "Sometimes a column is only redundant in one ranking. I let editors choose the pages where it should be hidden. All values stay in the table.")}
+        </CardTitle>
+        <div className="rb-hide">
+          <Shot file="hide-detail" width={1200} height={504}
+            alt={t("В окне «Скрыть Slug» выбрана только текущая страница", "Only the current page is selected in the Hide Slug dialog")}/>
+        </div>
+      </article>
+      <article className="case-study-panel rb-panel rb-delete">
+        <CardTitle title={t("Удалить из таблицы", "Delete from the table")}>
+          {t("При удалении столбец исчезнет из всех рейтингов. Я сверился с требованиями аналитика и вывел в окне подтверждения связанные фильтры и ссылки.", "At a design review the team asked what would happen to the other rankings. I checked the requirements and listed affected filters and links in the confirmation dialog.")}
+        </CardTitle>
+        <div className="rb-confirm">
+          <div aria-hidden={perUrl}>
+            <Shot file="delete-detail" width={1200} height={1320}
+              alt={t("Перед удалением «Суммы» для трёх адресов выбран один путь /ratings/forex", "Before deleting Amount, the editor redirects all three URLs to /ratings/forex")}/>
+          </div>
+          <div aria-hidden={!perUrl}>
+            <Shot file="workflow/delete-per-url" width={648} height={902}
+              alt={t("По отдельности выбраны рейтинг Forex, рейтинг криптовалют и ответ 404", "The destinations are the Forex ranking, the crypto ranking and a 404 response")}/>
+          </div>
+        </div>
+      </article>
+      <article className="case-study-panel rb-panel rb-redirects">
+        <CardTitle title={t("Куда ведут ссылки", "Where the links lead")}>
+          {t("Если удалить столбец «Сумма», отключится фильтр «Сумма от». У него три ссылки. Редактор выбирает общий адрес для перехода или настраивает каждую ссылку отдельно.", "Deleting Amount disables the minimum amount filter. Editors can set one destination for all three links to the filter or handle each separately.")}
+        </CardTitle>
+        <Switch label={t("Перенаправление ссылок", "Redirect settings")}
+          options={[t("Общий редирект", "One redirect"), t("Для каждого URL", "Per URL")]}
+          target="ranking-routes" second={perUrl} select={setPerUrl}/>
+        <table className="rb-table rb-routes" id="ranking-routes" aria-label={t("Ссылки после удаления", "Links after deletion")}>
+          <thead><tr><th scope="col">{t("Исходный адрес", "Original URL")}</th><th scope="col">{t("После удаления", "After deletion")}</th></tr></thead>
+          <tbody aria-live="polite" aria-atomic="true">
+            {routes.map(([from, to]) => <tr key={from}>
+              <th scope="row">{from.slice(0, from.lastIndexOf("/"))}<wbr/>{from.slice(from.lastIndexOf("/"))}<ArrowIcon direction="right"/></th>
+              <td>{to}</td>
+            </tr>)}
+          </tbody>
+        </table>
+      </article>
+    </div>
+  </section>;
+}
+
+function FieldExamples({t}: {t: Translate}) {
+  return <div className="rb-more">
+    <details>
+      <summary>{t("Как столбцы связаны со строками и фильтрами?", "How do columns shape rows and filters?")}</summary>
+      <div className="case-study-feature-grid rb-pair rb-fields">
+        <div className="rb-copy">
+          <h3>{t("Единый список статусов", "One set of statuses")}</h3>
+          <p>{t("Чтобы один статус не записывали по-разному, я вынес все варианты в настройки столбца. В каждой строке редактор выбирает один из них.", "To keep status labels consistent, I put the options in the column settings. Editors choose from that list in each row.")}</p>
+        </div>
+        <div className="rb-copy">
+          <h3>{t("Фильтры после столбцов", "Columns first, then filters")}</h3>
+          <p>{t("Я предложил настраивать фильтры, когда уже известны типы данных. Для цены подходит диапазон, для особенностей сервиса — выбор нескольких вариантов.", "I moved filter setup to the point where the data types are known. Price takes a range, while service features allow multiple selections.")}</p>
+        </div>
+        <Exhibit variant="status" caption={t("Настройка столбца «Статус» и выбор значения в строке", "Setting up the Status column and picking a value in a row")}>
+          <Shot file="workflow/status-column" width={808} height={500} alt={t("Столбец «Статус» с одиночным выбором из трёх вариантов", "A single-choice Status column with three options")}/>
+          <Shot file="workflow/status-row" width={616} height={106} alt={t("Активна, на модерации или заблокирована", "Active, pending review or blocked")}/>
+        </Exhibit>
+        <Exhibit variant="filters" caption={t("Для каждого фильтра видны тип и порядок в списке", "Filter types and display order")}>
+          <div className="rb-filter">
+            <Shot file="workflow/filter-manager" width={1479} height={835}
+              alt={t("Окно управления фильтрами. Для цены выбран диапазон, для особенностей — множественный выбор.", "The filter manager shows a range for price and multiple selection for service features.")}/>
+          </div>
+        </Exhibit>
+      </div>
+    </details>
+    <details>
+      <summary>{t("Что исчезнет вместе с полем?", "What disappears with a field?")}</summary>
+      <p>{t("Если убрать «Город» из ячейки, вместе с ним исчезнет тег «г. Москва». Я добавил предупреждение, чтобы редактор видел это до подтверждения.", "Removing City from the cell also removes the Moscow tag. I added a warning so editors can see this before confirming.")}</p>
+    </details>
+    <details>
+      <summary>{t("Что видит редактор до публикации?", "What can editors preview before publishing?")}</summary>
+      <p id="builder-preview">{t("Я разделил ввод данных и предпросмотр на две вкладки. Например, в первой редактор работает с числом 4.7, во второй видит, какой цвет и подпись получит оценка.", "I split editing and preview into two tabs. The first takes a number like 4.7. The second shows the colour and label that will accompany it.")}</p>
+      <div className="case-study-feature-grid rb-pair">
+        <Exhibit variant="data" caption={t("«Данные» · числовое значение", "Data · the stored value")}>
+          <Shot file="workflow/table-schema-detail" width={1186} height={322} alt={t("В столбце «Оценка» хранится 4.7", "The Rating column stores 4.7")}/>
+        </Exhibit>
+        <Exhibit variant="preview" caption={t("«На клиенте» · предпросмотр в админке", "Customer view · preview in the admin tool")}>
+          <Shot file="workflow/table-presentation-detail" width={1186} height={322} alt={t("Зелёная оценка 4.7 с подписью «Хорошо»", "A green 4.7 rating labelled Good")}/>
+        </Exhibit>
+      </div>
+    </details>
+  </div>;
+}
+
+function Table({t}: {t: Translate}) {
+  const fields = [
+    [t("Сумма", "Amount"), "86", t("Число", "Number"), t("Полужирный", "Semibold")],
+    [t("Валюта", "Currency"), t("Наличные RUB", "Cash RUB"), t("Текст", "Text"), t("Серый текст", "Muted text")],
+    [t("Город", "City"), t("г. Москва", "Moscow"), t("Текст", "Text"), t("Тег", "Tag")],
+  ];
+  return <section className="case-study-section" id="builder-table">
+    <h2 className="case-study-heading">{t("Три поля в одной ячейке", "Three fields in one cell")}</h2>
+    <div className="rb-grid rb-composite">
+      <article className="case-study-panel rb-panel">
+        <CardTitle title={t("Столбец «Получаете»", "The “You receive” column")}>
+          {t("При сравнении обменников важно сразу увидеть, сколько денег выдадут, в какой валюте и где. Я собрал эти данные в одной ячейке.", "People comparing exchange offers need to see how much they’ll get, in which currency and where. I grouped all three fields in one cell.")}
+        </CardTitle>
+        <div className="rb-cell">
+          <div className="rb-anatomy">{fields.map(([label, value]) =>
+            <div key={label}><strong>{value}</strong><span>{label}</span></div>
+          )}</div>
+        </div>
+        <table className="rb-table" aria-label={t("Оформление полей ячейки", "Fields and their presentation")}>
+          <thead><tr>
+            {[t("Поле", "Field"), t("Тип данных", "Data type"), t("Оформление", "Style")].map(label => <th key={label} scope="col">{label}</th>)}
+          </tr></thead>
+          <tbody>{fields.map(([label, , type, style]) => <tr key={label}>
+            <th scope="row">{label}</th><td>{type}</td><td>{style}</td>
+          </tr>)}</tbody>
+        </table>
+      </article>
+      <article className="case-study-panel rb-panel">
+        <CardTitle title={t("Сортировка по сумме", "Sorting by amount")}>
+          {t("Из трёх полей только сумма задаёт порядок предложений. Я оставил валюту и город в списке, но отключил выбор этих полей.", "Only the amount determines the order of offers. I kept the currency and city visible in the list and disabled them as sorting options.")}
+        </CardTitle>
+        <div className="rb-sort">
+          <Shot file="sort-detail" width={1200} height={920} alt={t("Сортировка по возрастанию суммы. Текстовые поля недоступны для выбора.", "Sort by ascending amount. The two text fields are unavailable.")}/>
+        </div>
+        <div className="rb-default-sort">
+          <h4>{t("Сортировка по умолчанию", "Default sort order")}</h4>
+          <p>{t("Если таблица уже отсортирована по цене, я предлагаю редактору два варианта. Можно сохранить текущий порядок или сортировать предложения по сумме в столбце «Получаете».", "A table can only have one default sort order. If it already sorts by Price, editors can switch to You receive or keep the existing order.")}</p>
+        </div>
+      </article>
+    </div>
+    <FieldExamples t={t}/>
+  </section>;
+}
+
+function TextBlocks({t}: {t: Translate}) {
+  const [active, setActive] = useState(0);
+  const blocks = [
+    {
+      label: t("Заметка", "Note"), title: t("Как выделить условие", "Highlighting a requirement"),
+      copy: t("Если регион карты и аккаунта не совпадают, код не сработает. Чтобы покупатель заметил это заранее, я вынес условие в отдельный блок. Редактор выбирает иконку и пишет текст, а шаблон задаёт фон и отступы.", "A gift card has to match the account region. To make this clear before purchase, I designed a note block. Editors choose an icon and write the copy. The template sets the background and spacing."),
+      file: "workflow/note-editor", width: 600, height: 380,
+      alt: t("Форма заметки с иконкой предупреждения, заголовком и текстом о регионе карты", "The note form with a warning icon, title and region requirement"),
+      preview: <div className="rb-notice">
+        <svg aria-hidden="true" viewBox="0 0 24 24"><path d="M10 3a2.3 2.3 0 0 1 4 0l9.1 15.3a2.3 2.3 0 0 1-2 3.5H2.9a2.3 2.3 0 0 1-2-3.5Z" fill="currentColor"/><path d="M12 8v5m0 4v.1" stroke="white" strokeWidth="2" strokeLinecap="round"/></svg>
+        <strong>{t("Важно строго соблюдать правило", "Before you activate the card")}</strong>
+        <span>{t("Регион приобретаемой карты должен совпадать с регионом вашего аккаунта, иначе код не активируется.", "The card region must match your account region or the code won’t work.")}</span>
+      </div>,
+    },
+    {
+      label: t("Шаги", "Steps"), title: t("Как объяснить порядок действий", "Explaining a sequence"),
+      copy: t("Для инструкций я разделил текст на шаги. Редактор задаёт заголовок и описание каждого шага. Чтобы изменить порядок, достаточно перетащить нужный пункт.", "I split instructions into steps with a heading and description for each one. Editors can drag any step to change the order."),
+      file: "steps-form", width: 1200, height: 1608,
+      alt: t("Форма шага с заголовком, описанием и маркером перемещения", "Step form with a heading, description and drag handle"),
+      preview: <ol className="rb-steps">{[
+        t("Выберите сервис", "Choose a service"), t("Оплатите счёт в рублях", "Pay the invoice in roubles"), t("Дождитесь подтверждения платежа", "Wait for payment confirmation"),
+      ].map(step => <li key={step}>{step}</li>)}</ol>,
+    },
+    {
+      label: t("Вопросы и ответы", "FAQ"), title: t("Как уместить длинные ответы", "Making room for long answers"),
+      copy: t("Для частых вопросов я сделал раскрывающийся список. Редактор заполняет те же два поля, что и в инструкции. На странице читатель выбирает вопрос и открывает только нужный ответ.", "I used an accordion for frequently asked questions. Editors fill out the same two fields as in a step. Readers can scan the questions and open just the answers they need."),
+      file: "accordion-form", width: 1200, height: 1608,
+      alt: t("Настройка пункта раскрывающегося списка", "Editing an accordion item"),
+      preview: <div className="rb-faq">{[
+        [t("Как проверить регион карты?", "How do I check the card region?"), t("Сравните регион в описании карты с регионом в настройках аккаунта.", "Compare the region in the card description with your account settings.")],
+        [t("Почему не активируется код?", "Why won’t my code work?"), t("Если регионы различаются, код этой карты не подойдёт для вашего аккаунта.", "If the regions differ, this card won’t work with your account.")],
+      ].map(([question, answer], index) => <details key={question} open={index === 0}>
+        <summary>{question}</summary><span>{answer}</span>
+      </details>)}</div>,
+    },
+  ];
+  const block = blocks[active];
+  return <section className="case-study-section" id="builder-content">
+    <h2 className="case-study-heading">{t("Текстовые блоки", "Text blocks")}</h2>
+    <div className="graphic-filters rb-tabs" role="group" aria-label={t("Тип блока", "Block type")}>
+      {blocks.map(({label}, index) => <button key={label} type="button" className={index === active ? "is-active" : ""}
+        aria-pressed={index === active} aria-controls="rb-block-example" onClick={() => setActive(index)}>{label}</button>)}
+    </div>
+    <div className="case-study-feature-grid rb-block" id="rb-block-example" aria-live="polite">
+      <div className="rb-form" data-full={active === 0}>
+        <Shot file={block.file} width={block.width} height={block.height} alt={block.alt}/>
+      </div>
+      <article className="case-study-panel rb-panel">
+        <CardTitle title={block.title}>{block.copy}</CardTitle>
+        <div className="rb-output" key={active}>{block.preview}</div>
+      </article>
+    </div>
+  </section>;
+}
+
+function Banner({t}: {t: Translate}) {
+  const [local, setLocal] = useState(true);
+  const [phone, setPhone] = useState(false);
+  return <section className="case-study-section" id="builder-banner">
+    <h2 className="case-study-heading">{t("Баннер из трёх зон", "A banner in three zones")}</h2>
+    <div className="rb-format">
+      <Switch label={t("Формат баннера", "Banner format")}
+        options={[t("Десктоп", "Desktop"), t("Телефон", "Phone")]}
+        target="rb-format-preview" second={phone} select={setPhone}/>
+    </div>
+    <div id="rb-format-preview" aria-live="polite">
+      {phone ? <div className="rb-phone">
+        <Shot file="workflow/banner-output-mobile" width={391} height={128}
+          alt={t("На телефоне логотип над текстом, иллюстрация справа.", "On mobile the logo sits above the copy and the artwork is on the right.")}/>
+      </div> : <div className="rb-banner">
+        <Shot file="workflow/banner-desktop" width={1200} height={787} alt={t("Баннер Bitget. В левой зоне логотип, в центре текст, справа иллюстрация. Фон чёрный.", "Bitget banner with a logo on the left, headline in the centre and artwork on the right, on a black background.")}/>
+      </div>}
+    </div>
+    <div className="case-study-feature-grid rb-iteration" id="builder-layers">
+      <figure className="ranking-frame rb-exhibit" id="rb-layer-model">
+        <div className="rb-board rb-model" data-local={local} aria-hidden="true">
+          <div className="rb-planes">
+            <div className="rb-plane rb-back"><div/><div/><div/></div>
+            <div className="rb-plane rb-art">
+              {["logo", "text", "picture"].map(zone => <div key={zone}>
+                <Shot file="workflow/banner-output-desktop" width={1133} height={137} alt=""/>
+              </div>)}
+            </div>
+            <div className="rb-plane rb-front"><div/><div/><div/></div>
+          </div>
+        </div>
+        <figcaption className="visually-hidden">{local ? t("У каждой зоны свой порядок файлов", "Each zone has its own layer order")
+          : t("Два общих слоя над зонами и под ними", "Two shared layers span all three zones")}</figcaption>
+      </figure>
+      <div className="case-study-feature-list">
+        <article>
+          <h3>{t("Сборка без разработчика", "Building a custom banner")}</h3>
+          <p>{t("Я разделил баннер на три зоны. Дизайнер готовит прозрачные PNG, а редактор расставляет логотип, текст и иллюстрацию и выбирает фон.", "I divided the banner into three zones. The designer supplies transparent PNGs. The editor places the logo, copy and artwork and picks a background.")}</p>
+        </article>
+        <article>
+          <h3>{t("Как менялся прототип", "How the prototype evolved")}</h3>
+          <Switch label={t("Версия прототипа баннера", "Banner prototype version")}
+            options={[t("v53 · Общие слои", "v53 · Shared layers"), t("v54 · Внутри зон", "v54 · By zone")]}
+            second={local} select={setLocal} target="rb-layer-model"/>
+          <p aria-live="polite">{local
+            ? t("В v54 я перенёс управление слоями внутрь зоны. Теперь можно поднять логотип над декором, не меняя соседние зоны.", "In v54 I moved layer controls into each zone. Editors can bring the logo forward without rearranging the other zones.")
+            : t("В v53 верхний и нижний слои были общими. Чтобы поднять логотип над декором, приходилось переключаться между зоной и общими слоями.", "In v53 the top and bottom layers spanned the banner. Moving the logo in front of the artwork meant switching between zone and shared controls.")}</p>
+        </article>
+      </div>
+    </div>
+  </section>;
+}
+
+export function BuilderCase({ru}: {ru: boolean}) {
+  const t: Translate = (russian, english) => ru ? russian : english;
+  return <article className="case-study rb-case" lang={ru ? "ru" : "en"}>
+    <Cover ru={ru} t={t}/>
+    <Brief ru={ru} t={t}/>
+    <Table t={t}/>
+    <Dependencies t={t}/>
+    <TextBlocks t={t}/>
+    <Banner t={t}/>
+    <section className="case-study-section" id="builder-result">
+      <div className="case-study-heading-row">
+        <h2>{t("Что запустили", "What shipped")}</h2>
+        <PortfolioLink className="case-study-heading-link" href={figma} label={t("Макеты в Figma", "View in Figma")} full newTab/>
+      </div>
+      <div className="case-study-feature-grid rb-result">
+        <Image className="case-study-feature-image" src="/work/rankings/builder-laptop-cover.jpg"
+          width={1600} height={1000} unoptimized alt={t("Таблица рейтинга в интерфейсе конструктора", "The ranking table in the builder")}/>
+        <article className="case-study-panel rb-panel">
+          <CardTitle title={t("Конструктор в Exnode", "The builder at Exnode")}>
+            {t("Теперь редактор сам собирает рейтинг в админке, настраивает фильтры и проверяет страницу до публикации.", "Editors can now build a ranking, configure filters and preview a page before publishing, all in the admin tool.")}
+          </CardTitle>
+          <div className="rb-scope">
+            <div>3 <span>{t("из", "of")} 9</span></div>
+            <p>{t("разделов я спроектировал для запуска", "sections I designed for launch")}</p>
+          </div>
+          <ul>{[t("Таблица", "Table"), t("Текстовые блоки", "Text blocks"), t("Баннер", "Banner")].map(label => <li key={label}>{label}</li>)}</ul>
+        </article>
+      </div>
+    </section>
+  </article>;
 }

@@ -25,7 +25,7 @@ export const localizedTitles:Record<string,[string,string]>={
   ],
   "/work/rankings-builder": [
     "Финансовый мониторинг / Конструктор — art_is_hazy",
-    "Financial Monitoring / Builder — art_is_hazy"
+    "Ranking Builder — art_is_hazy"
   ],
   "/work/dreamy": [
     "DREAMY / SLEEP APP — art_is_hazy",

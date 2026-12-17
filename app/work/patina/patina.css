@@ -99,17 +99,21 @@
   inset: 0;
   display: grid;
   grid-template-columns: repeat(2, minmax(0, 1fr));
+  grid-template-rows: minmax(0, 1fr);
 }
-.patina-motion-panel { position: relative; display: grid; place-items: center; min-width: 0; }
-.patina-motion-panel video {
-  position: absolute;
-  inset: 0;
-  width: 100%;
-  height: 100%;
-  object-fit: cover;
+.patina-motion-panel { position: relative; display: grid; place-items: center; min-width: 0; min-height: 0; overflow: hidden; }
+/* Leave room for the model to move across the frame during playback. */
+.patina-motion-pair > .patina-motion-panel:first-child video {
+  width: 110%;
+  left: -5%;
+  top: 43%;
+  transform: translateY(-45%);
 }
 .patina-motion-panel span {
-  position: relative;
+  position: absolute;
+  top: 62%;
+  transform: translateY(-50%);
+  z-index: 1;
   padding: var(--space-2) var(--space-3);
   color: #fff;
   font-family: Gilroy, var(--font-sans);
@@ -119,7 +123,6 @@
   text-transform: uppercase;
   text-shadow: 0 1px 6px #000;
 }
-.patina-motion-pair:has(video:not([data-ready="true"])) { opacity: 0; }
 .patina-motion-toggle {
   position: absolute;
   inset: auto var(--space-4) var(--space-4) auto;

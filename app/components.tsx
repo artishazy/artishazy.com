@@ -280,17 +280,24 @@ export const works=[
  {id:"03",slug:"colorist",title:"COLORIST",tagsEn:"iOS · PRODUCT DESIGN",tagsRu:"iOS · ПРОДУКТОВЫЙ ДИЗАЙН",tone:"colorist-artwork",category:"mobile" as WorkCategory},
  {id:"04",slug:"patina",title:"PATINA",tagsEn:"VINTAGE MARKETPLACE · UX/UI",tagsRu:"ВИНТАЖНЫЙ МАРКЕТПЛЕЙС · UX/UI",tone:"patina-artwork",category:"web" as WorkCategory},
  {id:"01",slug:"rankings",title:"RANKINGS DESIGN SYSTEM",titleRu:"ДИЗАЙН-СИСТЕМА РЕЙТИНГОВ",tagsEn:"FINANCIAL MONITORING · UX/UI",tagsRu:"ФИНАНСОВЫЙ МОНИТОРИНГ · UX/UI",tone:"monitoring",category:"web" as WorkCategory},
- {id:"05",slug:"rankings-builder",title:"BUILDER",titleRu:"КОНСТРУКТОР",tagsEn:"PRODUCT · ADMIN PANEL · UX/UI",tagsRu:"ПРОДУКТ · АДМИН-ПАНЕЛЬ · UX/UI",tone:"monitoring",category:"web" as WorkCategory},
+ {id:"05",slug:"rankings-builder",title:"RANKING BUILDER",titleRu:"КОНСТРУКТОР",tagsEn:"PRODUCT · ADMIN PANEL · UX/UI",tagsRu:"ПРОДУКТ · АДМИН-ПАНЕЛЬ · UX/UI",tone:"monitoring",category:"web" as WorkCategory},
 ];
-function ProjectArtwork({slug,index}:{slug:string;index:number}){
-  if(slug==="patina")return <Image className="case-screen-cover" src="/work/patina/cover.jpg" alt="" width={1400} height={788} unoptimized/>;
+function ProjectArtwork({slug,index,ru}:{slug:string;index:number;ru:boolean}){
+  if(slug==="patina")return <div className="case-screen-cover patina-cover patina-portraits" aria-hidden="true">
+    <div><Image src="/work/patina/men-poster.jpg" alt="" width={320} height={480} unoptimized/><span>{ru?"Мужское":"Menswear"}</span></div>
+    <div><Image src="/work/patina/women-poster.jpg" alt="" width={480} height={854} unoptimized/><span>{ru?"Женское":"Womenswear"}</span></div>
+  </div>;
   if(slug==="colorist")return <Image className="case-screen-cover colorist-screen-cover" src="/work/colorist/cover-render.jpg" alt="" width={1800} height={1350} unoptimized/>;
   if(slug==="rankings-builder")return <Image className="case-screen-cover builder-screen-cover" src="/work/rankings/builder-laptop-cover.jpg" alt="" width={1600} height={1000} unoptimized/>;
-  if(slug==="rankings")return <Image className="case-screen-cover rankings-screen-cover" src="/work/rankings/laptop-cover.jpg" alt="" width={1600} height={1000} unoptimized/>;
+  if(slug==="rankings")return <div className="case-screen-cover rankings-screen-cover" aria-hidden="true">
+    <div className="rankings-display">
+      <Image src="/work/rankings-builder/public-ranking.png" alt="" width={2880} height={1600} unoptimized/>
+    </div>
+  </div>;
   return <><i/><b>{index%2?"▓▓▒░":"░▒▓▓"}</b></>;
 }
 
-export function ProjectGrid({compact=false,ru=false}:{compact?:boolean;ru?:boolean}){return <div className={`project-grid work-project-grid ${compact?"compact":""}`}>{works.map((w,i)=><a className="project-card interactive" href={`/work/${w.slug}`} key={w.slug} data-case-card data-cursor-label={ru?"ПЕРЕЙТИ":"OPEN"}><div className={`project-visual case-overlay-visual ${w.tone}`}><ProjectArtwork slug={w.slug} index={i}/><div className="case-card-overlay"><h2>{ru ? w.titleRu ?? w.title : w.title}</h2><p>{ru?w.tagsRu:w.tagsEn}</p></div></div></a>)}</div>}
+export function ProjectGrid({compact=false,ru=false}:{compact?:boolean;ru?:boolean}){return <div className={`project-grid work-project-grid ${compact?"compact":""}`}>{works.map((w,i)=><a className="project-card interactive" href={`/work/${w.slug}`} key={w.slug} data-case-card data-cursor-label={ru?"ПЕРЕЙТИ":"OPEN"}><div className={`project-visual case-overlay-visual ${w.tone}`}><ProjectArtwork ru={ru} slug={w.slug} index={i}/><div className="case-card-overlay"><h2>{ru ? w.titleRu ?? w.title : w.title}</h2><p>{ru?w.tagsRu:w.tagsEn}</p></div></div></a>)}</div>}
 
 const visibleWorkCategories=workCategories.filter(category=>category.key==="all" || works.some(work=>work.category===category.key));
 
@@ -321,7 +328,7 @@ export function FilteredProjectGrid({ru=false}:{ru?:boolean}){
         return <button type="button" className={active===category.key?"is-active":""} aria-pressed={active===category.key} onClick={()=>select(category.key)} key={category.key}>{ru?category.labelRu:category.labelEn}<span>{String(count).padStart(2,"0")}</span></button>;
       })}</div>
     </div>
-    <div className="project-grid work-project-grid" aria-live="polite">{visible.map((work,index)=><a className="project-card interactive" href={`/work/${work.slug}`} key={work.slug} data-case-card data-cursor-label={ru?"ПЕРЕЙТИ":"OPEN"}><div className={`project-visual case-overlay-visual ${work.tone}`}><ProjectArtwork slug={work.slug} index={index}/><div className="case-card-overlay"><h2>{ru ? work.titleRu ?? work.title : work.title}</h2><p>{ru?work.tagsRu:work.tagsEn}</p></div></div></a>)}</div>
+    <div className="project-grid work-project-grid" aria-live="polite">{visible.map((work,index)=><a className="project-card interactive" href={`/work/${work.slug}`} key={work.slug} data-case-card data-cursor-label={ru?"ПЕРЕЙТИ":"OPEN"}><div className={`project-visual case-overlay-visual ${work.tone}`}><ProjectArtwork ru={ru} slug={work.slug} index={index}/><div className="case-card-overlay"><h2>{ru ? work.titleRu ?? work.title : work.title}</h2><p>{ru?work.tagsRu:work.tagsEn}</p></div></div></a>)}</div>
   </section>;
 }
 
@@ -352,7 +359,7 @@ export function ProjectCarousel({ru=false}:{ru?:boolean}){
   const track=useRef<HTMLDivElement>(null);const[current,setCurrent]=useState(0);
   useHorizontalTrack(track);
   const sync=()=>{const el=track.current;if(!el)return;const card=el.querySelector<HTMLElement>("[data-slide]");const gap=parseFloat(getComputedStyle(el).columnGap||getComputedStyle(el).gap)||0;if(card)setCurrent(Math.min(works.length-1,Math.round(el.scrollLeft/(card.offsetWidth+gap))))};
-  return <div className="card-slider"><SliderControls track={track} current={current} total={works.length} ru={ru} hideCount/><div className="card-slider-track" ref={track} onScroll={sync}>{works.map((w,i)=><a data-slide data-case-card className="project-card interactive" href={`/work/${w.slug}`} key={w.slug} data-cursor-label={ru?"ПЕРЕЙТИ":"OPEN"}><div className={`project-visual case-overlay-visual ${w.tone}`}><ProjectArtwork slug={w.slug} index={i}/><div className="case-card-overlay"><h2>{ru ? w.titleRu ?? w.title : w.title}</h2><p>{ru?w.tagsRu:w.tagsEn}</p></div></div></a>)}</div></div>;
+  return <div className="card-slider"><SliderControls track={track} current={current} total={works.length} ru={ru} hideCount/><div className="card-slider-track" ref={track} onScroll={sync}>{works.map((w,i)=><a data-slide data-case-card className="project-card interactive" href={`/work/${w.slug}`} key={w.slug} data-cursor-label={ru?"ПЕРЕЙТИ":"OPEN"}><div className={`project-visual case-overlay-visual ${w.tone}`}><ProjectArtwork ru={ru} slug={w.slug} index={i}/><div className="case-card-overlay"><h2>{ru ? w.titleRu ?? w.title : w.title}</h2><p>{ru?w.tagsRu:w.tagsEn}</p></div></div></a>)}</div></div>;
 }
 
 export const artWorks=[

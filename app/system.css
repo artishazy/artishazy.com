@@ -1109,7 +1109,97 @@ html[data-language-pending="true"] main{visibility:hidden}
 .project-visual.case-overlay-visual.colorist-artwork,
 :root[data-theme="dark"] .project-visual.case-overlay-visual.colorist-artwork { background: #eadbc8; }
 .colorist-screen-cover { object-position: center; }
-.rankings-screen-cover { object-position: center; }
+/* Both portrait crops share an eye line regardless of the gallery aspect ratio. */
+.patina-cover {
+  container-type: inline-size;
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  background: #172227;
+}
+.patina-portraits > div { position: relative; overflow: hidden; }
+.patina-portraits :is(img, video) {
+  position: absolute;
+  top: 40%;
+  height: auto;
+  max-width: none;
+  display: block;
+}
+.patina-portraits > :first-child :is(img, video) { width: 128%; left: 0; transform: translateY(-46%); }
+.patina-portraits > :last-child :is(img, video) { width: 156%; right: 0; transform: translateY(-24%); }
+.patina-portraits > div::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(180deg, transparent 15%, #040f184d 56%, #03080f21);
+}
+.patina-portraits > :last-child::after { background-color: #17244455; }
+.patina-cover span {
+  position: absolute;
+  z-index: 1;
+  top: 62%;
+  left: 50%;
+  transform: translate(-50%,-50%);
+  color: white;
+  font-size: clamp(10px, 2.35cqw, 24px);
+  line-height: 1;
+  font-weight: 400;
+  letter-spacing: .015em;
+  text-transform: uppercase;
+  text-shadow: 0 1px 6px #0008;
+}
+.rankings-screen-cover {
+  container-type: size;
+  display: grid;
+  place-items: center;
+  background: radial-gradient(ellipse at 50% 112%, #8396b6, transparent 63%),
+    linear-gradient(135deg, #788599, #364053 53%, #1c2435);
+}
+.rankings-display {
+  position: relative;
+  width: min(77cqw, 125cqh);
+  aspect-ratio: 1.56;
+  padding: 1.5% 1.1% 2%;
+  transform: translateY(-2%);
+  border-radius: 2.1cqw 2.1cqw .9cqw .9cqw;
+  background: linear-gradient(120deg,#272a2f,#08090b 40%);
+  border: .19cqw solid #b9c1cb;
+  box-shadow: 0 3cqw 5cqw -1cqw #04091799, inset 0 0 0 .15cqw #050508;
+}
+.rankings-display img { width: 100%; height: 100%; object-fit: cover; object-position: top; display: block; border-radius: 1cqw 1cqw .25cqw .25cqw; }
+.rankings-display::before, .rankings-display::after {
+  content: "";
+  position: absolute;
+  top: calc(100% - .4cqw);
+  left: 50%;
+  transform: translateX(-50%);
+}
+.rankings-display::before {
+  width: 118%; height: 4.2%;
+  background: linear-gradient(#fff9,transparent 12% 42%,#181d2444 68%,#10131c 100%),
+    linear-gradient(90deg,#767e88,#e6ebf0 2%,#929ba6 5%,#c4cbd2 9%,#c4cbd2 91%,#929ba6 95%,#e6ebf0 98%,#767e88);
+  border-radius: .25cqw .25cqw 4cqw 4cqw / .25cqw .25cqw 1.8cqw 1.8cqw;
+  box-shadow: 0 1cqw 1.7cqw -.3cqw #040813aa;
+}
+.rankings-display::after {
+  width: 19%; height: 1.6%;
+  background: linear-gradient(90deg,#626972,#adb3ba 9%,#adb3ba 91%,#626972);
+  border-radius: 0 0 1cqw 1cqw;
+}
+.project-visual:has(> .rankings-screen-cover)::after {
+  inset: 12% 0 0;
+  background: linear-gradient(transparent, #000a 51%, #000e);
+}
+@media (hover: none), (max-width: 760px) {
+  .patina-cover span { display: none; }
+  @container (max-aspect-ratio: 3/2) {
+    .rankings-display { transform: translateY(-12%); }
+  }
+  .project-visual:has(> :is(.patina-cover,.rankings-screen-cover))::after {
+    inset: 28% 0 0;
+    background: linear-gradient(transparent, #000b 51%, #000e);
+  }
+}
+
 /* Crop the flattened Figma frame inside its original rounded silhouette. */
 .colorist-device {
   overflow: hidden;

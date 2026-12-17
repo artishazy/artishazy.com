@@ -4,7 +4,7 @@ import "./case-study.css";
 
 export function CaseStudyHeader({ru, title, subtitle, description, facts, children}: {
   ru: boolean;
-  title: string;
+  title: ReactNode;
   subtitle: string;
   description: string;
   facts: ReadonlyArray<readonly [string, string]>;
@@ -28,17 +28,21 @@ export function CaseStudyHeader({ru, title, subtitle, description, facts, childr
   </>;
 }
 
+type StageItem = string | {label: string; href: string};
+
 export function CaseStudyStages({id, ru, stages}: {
   id: string;
   ru: boolean;
-  stages: readonly (readonly string[])[];
+  stages: readonly (readonly string[] | readonly [string, ...StageItem[]])[];
 }) {
   return <section className="case-study-section case-study-stage-section" aria-labelledby={id}>
     <h2 id={id} className="case-study-heading">{ru ? "Этапы проекта" : "Project stages"}</h2>
     <ol className="case-study-stages">
       {stages.map(([title, ...details]) => <li key={title}>
         <h3>{title}</h3>
-        <ul>{details.map(detail => <li key={detail}>{detail}</li>)}</ul>
+        <ul>{details.map(detail => typeof detail === "string"
+          ? <li key={detail}>{detail}</li>
+          : <li key={detail.href}><a href={detail.href}>{detail.label}<ArrowIcon direction="down-right"/></a></li>)}</ul>
       </li>)}
     </ol>
   </section>;
